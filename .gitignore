@@ -1,0 +1,10 @@
+.agent-team/
+
+# Next.js & dependencies
+/node_modules
+/.next/
+/out/
+/build
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

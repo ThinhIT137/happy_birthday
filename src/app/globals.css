@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  --bg-burgundy-top: #3a1e27;
+  --bg-burgundy-mid: #2c1520;
+  --bg-burgundy-bottom: #1e0e16;
+  --text-cream: #f6ead8;
+  --text-kicker: #c98b76;
+  --accent-amber: #c98a3a;
+  --accent-amber-ink: #241108;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-burgundy-bottom);
+  color: var(--text-cream);
+  font-family: var(--font-serif-display), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.birthday-backdrop {
+  background-image:
+    radial-gradient(
+      58% 46% at 50% 40%,
+      rgba(120, 58, 60, 0.55) 0%,
+      rgba(90, 44, 52, 0.25) 42%,
+      rgba(44, 21, 32, 0) 72%
+    ),
+    linear-gradient(
+      180deg,
+      var(--bg-burgundy-top) 0%,
+      var(--bg-burgundy-mid) 52%,
+      var(--bg-burgundy-bottom) 100%
+    );
+}
+
+.lovegift-kicker {
+  color: var(--text-kicker);
+  font-size: 11.52px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-family: var(--font-sans-ui), system-ui, sans-serif;
+}
+
+.cake-edge-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 76% at 50% 52%,
+    #000000 58%,
+    rgba(0, 0, 0, 0.7) 78%,
+    transparent 98%
+  );
+  mask-image: radial-gradient(
+    ellipse 72% 76% at 50% 52%,
+    #000000 58%,
+    rgba(0, 0, 0, 0.7) 78%,
+    transparent 98%
+  );
+}
+
+@keyframes lovegiftSway {
+  0%,
+  100% {
+    transform: rotate(-1.1deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.1deg) translateY(-3px);
+  }
+}
+
+@keyframes lovegiftFlicker {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  25% {
+    transform: translateX(-50%) scale(1.06, 0.95) rotate(2.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.94, 1.07) rotate(-1.5deg);
+    opacity: 0.92;
+  }
+  75% {
+    transform: translateX(-50%) scale(1.04, 0.97) rotate(1.8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes lovegiftMote {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-44px) translateX(6px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 40px), 112vh, 0)
+      rotate(var(--petal-rotate, 260deg));
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleStar {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shootingStreak {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--shoot-dx, 260px), var(--shoot-dy, -150px), 0)
+      scale(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes stageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes smokeWisp {
+  0% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-56px) translateX(12px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+.animate-lovegift-sway {
+  animation: lovegiftSway 4.8s ease-in-out infinite;
+}
+
+.animate-lovegift-flicker {
+  animation: lovegiftFlicker 1.15s ease-in-out infinite;
+}
+
+.animate-lovegift-mote {
+  animation: lovegiftMote 2.6s ease-out infinite;
+}
+
+.animate-petal-fall {
+  animation: petalFall var(--petal-duration, 12s) linear infinite;
+}
+
+.animate-twinkle-star {
+  animation: twinkleStar var(--star-duration, 3.2s) ease-in-out infinite;
+}
+
+.animate-shooting-streak {
+  animation: shootingStreak 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stage-fade-in {
+  animation: stageFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-smoke-wisp {
+  animation: smokeWisp 1.4s ease-out forwards;
+}
